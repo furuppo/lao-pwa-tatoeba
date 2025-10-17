@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('Service Worker registered', reg))
+        .catch(err => console.error('Service Worker registration failed', err));
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ラオ語の例文をランダムに取得・学習できるPWAアプリ">
+  <title>お気に入り一覧</title>
+</head>
+<body>
+  <h1>お気に入り例文</h1>
+  <div id="favorites"></div>
+
+  <div style="margin-top: 1em;">
+    <button id="prevPage">▲ 前へ</button>
+    <button id="nextPage">▼ 次へ</button>
+  </div>
+
+  <hr>
+  <button id="goHome">🏠 ホームに戻る</button>
+
+  <script src="favorites.js"></script>
+  <footer class="app-footer">
+    <p class="copyright">
+      例文データ提供: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a><br>
+      <small>
+        This application uses sentence data from Tatoeba, licensed under 
+        <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0 FR</a>.
+      </small>
+    </p>
+  </footer>
+</body>
+</html>
